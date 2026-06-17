@@ -1,0 +1,230 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Caveat', cursive;
+    background: #fdf6e3;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image:
+        linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tab {
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 1.3rem;
+    background: transparent;
+    border: 2px dashed #7f8c8d;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab:hover { border-color: #2c3e50; }
+
+.tab.active {
+    background: #2c3e50;
+    color: #fff;
+    border-style: solid;
+}
+
+/* Input */
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 1.4rem;
+    background: transparent;
+    border: 2px dashed #7f8c8d;
+    border-radius: 8px;
+    outline: none;
+    transform: rotate(0.5deg);
+}
+
+input[type="text"]:focus { border-color: #e74c3c; }
+
+button {
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 1.4rem;
+    background: #fff;
+    border: 2px solid #2c3e50;
+    border-radius: 8px;
+    cursor: pointer;
+    transform: rotate(-1deg);
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: #2c3e50;
+    color: #fff;
+    transform: rotate(0deg) scale(1.05);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    background: #fff;
+    color: inherit;
+    transform: rotate(-1deg);
+}
+
+.btn-ai {
+    background: #9b59b6;
+    border-color: #9b59b6;
+    color: #fff;
+}
+
+.btn-ai:hover {
+    background: #8e44ad;
+    border-color: #8e44ad;
+}
+
+.btn-ai.loading {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Todo List */
+.todo-list { list-style: none; }
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fff;
+    border: 2px solid #34495e;
+    border-radius: 8px;
+    transform: rotate(var(--r));
+    transition: all 0.3s;
+}
+
+.todo-item:nth-child(odd) { --r: -0.8deg; }
+.todo-item:nth-child(even) { --r: 0.6deg; }
+
+.todo-item:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 3px 3px 0 #34495e;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #95a5a6;
+}
+
+.todo-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #7f8c8d;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.todo-checkbox:hover { border-color: #27ae60; }
+
+.todo-item.completed .todo-checkbox {
+    background: #27ae60;
+    border-color: #27ae60;
+}
+
+.todo-item.completed .todo-checkbox::after {
+    content: '✓';
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 1.5rem;
+    color: #2c3e50;
+    word-break: break-word;
+}
+
+.todo-time {
+    font-size: 1.1rem;
+    color: #95a5a6;
+    flex-shrink: 0;
+    min-width: 90px;
+    text-align: right;
+}
+
+.todo-delete {
+    padding: 6px 10px;
+    font-size: 1.2rem;
+    border: none;
+    background: transparent;
+    color: #e74c3c;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.todo-item:hover .todo-delete { opacity: 1; }
+
+.todo-delete:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.empty {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #95a5a6;
+    padding: 40px;
+    transform: rotate(-1deg);
+}
+
+.stats {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    margin-top: 20px;
+}
